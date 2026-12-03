@@ -19,26 +19,26 @@ TERMS = [
  ("Adjusted Gross Income (AGI)", "AGI", "Your total (gross) income minus specific above-the-line adjustments like retirement-account and HSA contributions. AGI is the jumping-off point for your taxable income, and it's the figure many other tax rules — deductions, credits, and phase-outs — are measured against.", None),
  ("Alternative Minimum Tax (AMT)", "AMT", "A parallel tax system with its own rules that runs alongside the regular one to make sure higher-income filers with many deductions still pay a minimum amount. You figure your tax both ways and pay whichever is higher. Most people are never affected.", None),
  ("Capital Gains Rate", None, "The tax rate on profit from selling an asset like stock or property. Assets held longer than a year get preferential long-term rates — 0%, 15%, or 20% depending on income — lower than ordinary income rates. Assets held a year or less are taxed as ordinary income.", None),
- ("Effective Tax Rate", None, "The average percentage of your total income that you actually pay in tax — your total tax divided by your gross income. It's almost always lower than your marginal rate, because your income fills the lower brackets first before any of it reaches the top one.", ("/#brackets", "See how your effective rate is calculated →")),
+ ("Effective Tax Rate", None, "The average percentage of your total income that you actually pay in tax — your total tax divided by your gross income. It's almost always lower than your marginal rate, because your income fills the lower brackets first before any of it reaches the top one.", ("/marginal-vs-effective-tax-rate", "See marginal vs. effective, with a 2026 example →")),
  ("FICA", None, "The Federal Insurance Contributions Act payroll tax that funds Social Security and Medicare. Employees pay 6.2% for Social Security (up to an annual wage cap) and 1.45% for Medicare, each matched by the employer. It comes out of every paycheck separately from federal income tax.", ("/#breakdown", "See FICA in your paycheck breakdown →")),
  ("Filing Status", None, "The category — single, married filing jointly, married filing separately, or head of household — that sets your standard deduction, your bracket thresholds, and your eligibility for many credits. Your status is based on your situation on the last day of the tax year.", ("/#top", "Switch filing status in the calculator →")),
  ("Gross Income", None, "All the income you receive before any taxes or deductions — wages, salary, tips, interest, dividends, and business income. It's the top line that your entire tax calculation flows down from: gross income, then deductions, then taxable income, then take-home.", None),
  ("Itemized Deductions", None, "Specific deductible expenses — state and local taxes (SALT), mortgage interest, charitable gifts, large medical bills — that you total up and claim instead of the standard deduction. You itemize only when that total beats the standard deduction.", ("/#itemize", "See whether you should itemize →")),
- ("Marginal Tax Rate", None, "The rate applied to your last dollar of income — the top bracket you reach. It does not apply to all your income; only the portion above each bracket threshold is taxed at that bracket's rate. This is why landing in the 22% bracket doesn't mean paying 22% of everything.", ("/#brackets", "See how brackets stack up →")),
+ ("Marginal Tax Rate", None, "The rate applied to your last dollar of income — the top bracket you reach. It does not apply to all your income; only the portion above each bracket threshold is taxed at that bracket's rate. This is why landing in the 22% bracket doesn't mean paying 22% of everything.", ("/marginal-vs-effective-tax-rate", "See why the bracket is not the rate you pay →")),
  ("Modified Adjusted Gross Income (MAGI)", "MAGI", "Your AGI with certain deductions and excluded income added back in. Different tax rules use slightly different MAGI definitions, and it's usually the income figure that decides your eligibility for credits, deductions, and phase-outs.", None),
  ("Payroll Tax", None, "Tax withheld from wages to fund social-insurance programs — chiefly FICA (Social Security and Medicare). Unlike income tax, payroll tax is a flat rate and applies from your very first dollar of earnings, with no standard deduction in front of it.", ("/#breakdown", "See payroll tax in your breakdown →")),
  ("Phase-out", None, "The gradual reduction of a tax benefit — a deduction, credit, or exemption — as your income rises past a threshold, until it disappears entirely. Phase-outs can quietly push your true marginal rate higher than your bracket alone would suggest.", None),
  ("Pre-Tax Contribution (Tax-Deferred)", None, "Money put into an account like a traditional 401(k) or HSA before income tax is applied, lowering your taxable income now. You pay tax later, when you withdraw — ideally at a lower rate in retirement (an HSA used for medical costs is never taxed).", ("/#shelter", "Model your pre-tax contributions →")),
- ("Progressive Tax", None, "A tax whose rate rises as income rises, so higher earners pay a higher percentage. US federal income tax is progressive: income is taxed in tiers (brackets), each higher slice at a higher rate — never the whole amount at the top rate.", ("/#brackets", "See the progressive brackets →")),
+ ("Progressive Tax", None, "A tax whose rate rises as income rises, so higher earners pay a higher percentage. US federal income tax is progressive: income is taxed in tiers (brackets), each higher slice at a higher rate — never the whole amount at the top rate.", ("/federal-tax-brackets-2026", "See the 2026 federal brackets →")),
  ("Provisional Income", "combined income", "The figure the IRS uses to decide how much of your Social Security is taxable — your other income, plus tax-exempt interest, plus half of your benefits. Depending on where it lands, 0%, up to 50%, or up to 85% of your benefits become taxable.", ("/#retirement", "See how your Social Security is taxed →")),
  ("Refundable Credit", None, "A tax credit that can pay out even when it's larger than your tax bill — reducing your tax below zero and sending you the difference as a refund. The Earned Income Tax Credit is the best-known example. A nonrefundable credit can only reduce your tax to zero.", ("/#credits", "See how credits differ from deductions →")),
  ("SALT Deduction", "SALT", "The itemized deduction for State And Local Taxes — income (or sales) tax plus property tax. For 2026 it's capped at $40,400, phasing down for high earners toward a $10,000 floor. It's often the largest piece of an itemized return.", ("/#itemize", "See SALT in the itemize tool →")),
  ("Self-Employment Tax", None, "The Social Security and Medicare tax paid by people who work for themselves — 15.3% (12.4% Social Security up to the wage cap, plus 2.9% Medicare). It covers both the employee and employer halves of FICA, since a self-employed person is both. Half of it is deductible.", None),
  ("Social Security Wage Base", None, "The annual cap on earnings subject to the 6.2% Social Security portion of FICA — $184,500 for 2026. Wages above it aren't taxed for Social Security (Medicare has no cap), so a high earner's marginal FICA rate actually drops once they pass it.", None),
- ("Standard Deduction", None, "A flat amount everyone can subtract from income before tax is calculated — $16,100 single / $32,200 married filing jointly for 2026 — with no receipts required. Most filers take it rather than itemize.", ("/#itemize", "Compare it against itemizing →")),
- ("Supplemental Wages", None, "Pay outside your regular salary — bonuses, commissions, severance. Employers often withhold federal tax on them at a flat 22%, but that's a withholding rule, not a special tax rate; the bonus is really taxed at your ordinary marginal rate, and any over-withholding comes back at filing.", ("/#bonuses", "See why your bonus looks over-taxed →")),
+ ("Standard Deduction", None, "A flat amount everyone can subtract from income before tax is calculated — $16,100 single / $32,200 married filing jointly for 2026 — with no receipts required. Most filers take it rather than itemize.", ("/standard-deduction-2026", "2026 standard deduction by filing status →")),
+ ("Supplemental Wages", None, "Pay outside your regular salary — bonuses, commissions, severance. Employers often withhold federal tax on them at a flat 22%, but that's a withholding rule, not a special tax rate; the bonus is really taxed at your ordinary marginal rate, and any over-withholding comes back at filing.", ("/bonus-withholding", "See bonus withholding vs. tax owed →")),
  ("Take-Home Pay", None, "What actually reaches your bank account — your gross pay minus federal income tax, FICA, state tax, and any pre-tax deductions. It's the number that reflects your real, all-in tax burden, and the one that matters for budgeting.", ("/#breakdown", "See your take-home breakdown →")),
- ("Tax Bracket", None, "An income range taxed at a specific rate. As your income rises, only the portion inside each bracket is taxed at that bracket's rate — so moving into a higher bracket never lowers your take-home pay.", ("/#brackets", "See your income fill the brackets →")),
+ ("Tax Bracket", None, "An income range taxed at a specific rate. As your income rises, only the portion inside each bracket is taxed at that bracket's rate — so moving into a higher bracket never lowers your take-home pay.", ("/federal-tax-brackets-2026", "See the 2026 brackets for every filing status →")),
  ("Tax Credit vs. Tax Deduction", None, "A deduction lowers the income you're taxed on, so it's worth your marginal rate. A credit lowers your tax bill directly, dollar for dollar — so a $1,000 credit is worth more than a $1,000 deduction to everyone, regardless of bracket.", ("/#credits", "See the deduction-vs-credit comparison →")),
  ("Taxable Income", None, "The income your tax is actually calculated on — your AGI minus your standard or itemized deduction. It's the figure that gets run through the tax brackets to produce what you owe.", ("/#brackets", "See taxable income run through the brackets →")),
  ("W-2", None, "The year-end form your employer sends reporting your wages and the taxes withheld from them. You use it to file your return, and the IRS gets a copy too — which is why the numbers need to match.", None),
@@ -107,11 +107,15 @@ for g in group_order:
     rows = []
     for (name, abbr, defn, link) in groups[g]:
         parts = ['<div class="term" id="%s">' % slug(name)]
-        heading = E(name.split(" (")[0])
-        # keep the parenthetical/abbr visible in the H3
-        if "(" in name:
+        # If the name already contains "(AGI)", do not append a second "(AGI)".
+        paren = (" (" + abbr + ")") if abbr else ""
+        if abbr and paren in name:
+            heading = E(name.split(" (")[0])
+            abbr_html = ' <span class="term__abbr">(%s)</span>' % E(abbr)
+        else:
             heading = E(name)
-        parts.append('<h3>%s%s</h3>' % (heading, (' <span class="term__abbr">(%s)</span>' % E(abbr)) if abbr else ''))
+            abbr_html = (' <span class="term__abbr">(%s)</span>' % E(abbr)) if abbr else ''
+        parts.append('<h2>%s%s</h2>' % (heading, abbr_html))
         parts.append('<p>%s</p>' % E(defn))
         if link:
             parts.append('<a class="term__link" href="%s">%s</a>' % (E(link[0]), E(link[1])))
@@ -131,24 +135,32 @@ PAGE = '''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tax Rate Glossary: Every Term Explained Simply | What's My Tax Rate?</title>
-<meta name="description" content="Plain-language definitions of %d tax terms — effective vs. marginal rate, FICA, AGI, AMT, withholding, itemized deductions, capital gains, and more. Every term explained simply, with sources.">
+<meta name="description" content="Plain-language definitions of 31 tax terms for the 2026 tax year: effective vs. marginal rate, FICA, AGI, AMT, withholding, and the standard deduction.">
 <link rel="canonical" href="%s">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="What's My Tax Rate?">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="%s">
 <meta property="og:title" content="Tax Rate Glossary: Every Term Explained Simply">
-<meta property="og:description" content="Plain-language definitions of the tax terms that decide what you actually pay.">
+<meta property="og:description" content="Plain-language definitions of 31 tax terms for the 2026 tax year: effective vs. marginal rate, FICA, AGI, AMT, withholding, and the standard deduction.">
 <meta property="og:image" content="https://whatsmytaxrate.com/og-image.jpg">
+<meta property="og:image:alt" content="What's My Tax Rate? — see your real federal, state, and FICA tax rate">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@WhatsMyTaxRate">
 <meta name="twitter:title" content="Tax Rate Glossary: Every Term Explained Simply">
+<meta name="twitter:description" content="Plain-language definitions of 31 tax terms for the 2026 tax year: effective vs. marginal rate, FICA, AGI, AMT, withholding, and the standard deduction.">
 <meta name="twitter:image" content="https://whatsmytaxrate.com/og-image.jpg">
 <meta name="theme-color" content="#2E1140">
-<script src="ads.js"></script>
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script defer src="ads.js?v=4"></script>
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=3" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=4">
 <script type="application/ld+json">
 %s
 </script>
@@ -167,8 +179,20 @@ PAGE = '''<!DOCTYPE html>
       </svg>
       <span class="brand__name">What's My <em>Tax Rate</em></span>
     </a>
-    <nav class="jump" aria-label="Site"><a href="/">Calculator</a></nav>
+    <nav class="jump" aria-label="Site"><a href="/">Calculator</a><a href="/federal-tax-brackets-2026">2026 brackets</a><a href="/faq">FAQ</a></nav>
   </div>
+  <nav class="sitenav" aria-label="Guides">
+    <div class="sitenav__inner">
+      <a href="/">Calculator</a>
+      <a href="/federal-tax-brackets-2026">2026 brackets</a>
+      <a href="/marginal-vs-effective-tax-rate">Marginal vs effective</a>
+      <a href="/standard-deduction-2026">Standard deduction</a>
+      <a href="/bonus-withholding">Bonus withholding</a>
+      <a href="/faq">FAQ</a>
+      <a href="/tax-glossary" aria-current="page">Glossary</a>
+      <a href="/about">About</a>
+    </div>
+  </nav>
 </header>
 
 <main>
@@ -204,12 +228,12 @@ PAGE = '''<!DOCTYPE html>
   <div class="wrap">
     <div class="footer__grid">
       <div>
-        <h4>What's My Tax Rate?</h4>
+        <p class="footer__title">What's My Tax Rate?</p>
         <p style="line-height:1.65">See your real federal, state and FICA tax rate — not the bracket you land in. Free, plain-language, 2026 tax year.</p>
         <p style="margin-top:14px"><a class="btn btn--ghost btn-share" href="/">Open the calculator →</a></p>
       </div>
       <div>
-        <h4>Popular terms</h4>
+        <p class="footer__title">Popular terms</p>
         <ul>
           <li><a href="#effective-tax-rate">Effective Tax Rate</a></li>
           <li><a href="#marginal-tax-rate">Marginal Tax Rate</a></li>
@@ -219,7 +243,7 @@ PAGE = '''<!DOCTYPE html>
         </ul>
       </div>
       <div>
-        <h4>Sources</h4>
+        <p class="footer__title">Sources</p>
         <ul>
           <li><a href="%s" rel="noopener">IRS.gov</a></li>
           <li><a href="%s" rel="noopener">Tax Foundation</a></li>
@@ -234,11 +258,11 @@ PAGE = '''<!DOCTYPE html>
   </div>
 </footer>
 
-<script src="analytics.js"></script>
+<script defer src="analytics.js?v=4"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
-''' % (len(terms), URL, URL, ldjson, az, "\n    ".join(body_groups), IRS, TF, TPC, IRS, TF, TPC)
+''' % (URL, URL, ldjson, az, "\n    ".join(body_groups), IRS, TF, TPC, IRS, TF, TPC)
 
 OUT.write_text(PAGE)
 print("wrote", OUT, "-", len(terms), "terms,", len(PAGE), "bytes")

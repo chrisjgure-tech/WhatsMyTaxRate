@@ -6,35 +6,121 @@
 
 <!-- FIX #5 / #9 — real branding + real metadata, no placeholder text -->
 <title>What's My Tax Rate? — See your real federal, state and FICA tax rate</title>
-<meta name="description" content="Find out what you actually pay in tax. Compare your federal effective rate against your marginal rate, see where every dollar goes, and understand why your paycheck withholding is higher than your real tax bill. Free, 2026 tax year.">
+<meta name="description" content="What is my tax rate in 2026? Compare your federal effective rate with your marginal bracket, plus FICA and state tax. Free calculator for wage earners.">
 <link rel="canonical" href="https://whatsmytaxrate.com/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for answer engines">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="What's My Tax Rate?">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://whatsmytaxrate.com/">
 <meta property="og:title" content="What's My Tax Rate?">
-<meta property="og:description" content="Your marginal rate is not your real rate. See exactly what you pay in federal, state and FICA tax — and why your paycheck lies to you.">
+<meta property="og:description" content="What is my tax rate in 2026? Compare your federal effective rate with your marginal bracket, plus FICA and state tax. Free calculator for wage earners.">
 <meta property="og:image" content="https://whatsmytaxrate.com/og-image.jpg">
+<meta property="og:image:alt" content="What's My Tax Rate? — see your real federal, state, and FICA tax rate">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@WhatsMyTaxRate">
 <meta name="twitter:title" content="What's My Tax Rate?">
-<meta name="twitter:description" content="Your marginal rate is not your real rate. See exactly what you pay — and why your paycheck lies to you.">
+<meta name="twitter:description" content="What is my tax rate in 2026? Compare your federal effective rate with your marginal bracket, plus FICA and state tax. Free calculator for wage earners.">
 <meta name="twitter:image" content="https://whatsmytaxrate.com/og-image.jpg">
 <meta name="theme-color" content="#2E1140">
 
-<!-- ?v=3 forces browsers to drop the aggressively-cached old favicon -->
+<!-- ?v=4 is the cache buster for CSS and JS. Bump it when those files change.
+     Favicons stay on ?v=3 until the image files themselves change. -->
+<link rel="preconnect" href="https://www.googletagmanager.com">
 <!-- Google Ads (gtag). ads.js loads the tag only on the production domain and
-     redacts income from what's tracked; kept external so script-src stays strict. -->
-<script src="ads.js"></script>
+     redacts income from what's tracked; deferred so it does not block first paint. -->
+<script defer src="ads.js?v=4"></script>
 
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=3" sizes="any">
 <link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=4">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://whatsmytaxrate.com/#website",
+      "url": "https://whatsmytaxrate.com/",
+      "name": "What's My Tax Rate?",
+      "description": "What is my tax rate in 2026? Compare your federal effective rate with your marginal bracket, plus FICA and state tax. Free calculator for wage earners.",
+      "inLanguage": "en-US",
+      "publisher": { "@id": "https://whatsmytaxrate.com/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://whatsmytaxrate.com/#organization",
+      "name": "What's My Tax Rate",
+      "url": "https://whatsmytaxrate.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://whatsmytaxrate.com/icon-512.png"
+      },
+      "sameAs": ["https://x.com/whatsmytaxrate"]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://whatsmytaxrate.com/#calculator",
+      "name": "What's My Tax Rate? calculator",
+      "url": "https://whatsmytaxrate.com/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "JavaScript updates the numbers as you type. A worked example for single, North Carolina, $75,000 is in the HTML.",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Free 2026 calculator comparing federal effective and marginal tax rates for W-2 wages, plus employee FICA and state income tax.",
+      "author": { "@id": "https://whatsmytaxrate.com/#organization" },
+      "publisher": { "@id": "https://whatsmytaxrate.com/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://whatsmytaxrate.com/#faq",
+      "url": "https://whatsmytaxrate.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is my marginal rate what I actually pay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Your marginal rate is the tax on your next dollar — the bracket you have reached. Your effective rate is federal income tax divided by your gross income. A single filer with $75,000 of wages in 2026, taking the $16,100 standard deduction, has $58,900 of taxable income and owes $7,670 in federal income tax. That is a 22% marginal rate and a 10.2% federal effective rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does landing in the 22% bracket tax all of my income at 22%?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Only the dollars above each threshold are taxed at the higher rate. In that $75,000 single example, $12,400 of taxable income is taxed at 10%, the next $38,000 at 12%, and $8,500 at 22%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my paycheck look worse than my real tax rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "What comes out of a paycheck is an estimate your employer makes for the IRS, not your final tax. The tables assume a typical paycheck and the standard deduction, and they often take too much. The difference comes back when you file. A refund is your own money coming back, not a bonus."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are bonuses taxed at a higher rate than salary?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A bonus is ordinary income. It is taxed at your marginal rate when you file. Employers often withhold a flat 22% on supplemental wages under $1 million, and 37% on the portion above that. Withholding is not a separate tax, and anything over-withheld comes back in the refund."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -66,6 +152,18 @@
       <a href="#retirement">Retirement</a>
     </nav>
   </div>
+<nav class="sitenav" aria-label="Guides">
+  <div class="sitenav__inner">
+    <a href="/" aria-current="page">Calculator</a>
+    <a href="/federal-tax-brackets-2026">2026 brackets</a>
+    <a href="/marginal-vs-effective-tax-rate">Marginal vs effective</a>
+    <a href="/standard-deduction-2026">Standard deduction</a>
+    <a href="/bonus-withholding">Bonus withholding</a>
+    <a href="/faq">FAQ</a>
+    <a href="/tax-glossary">Glossary</a>
+    <a href="/about">About</a>
+  </div>
+</nav>
 </header>
 
 <!-- Sticky mini-result (FIX #6) -->
@@ -88,9 +186,11 @@
   <div class="wrap">
     <div class="hero__head">
       <!-- FIX (credibility) — visible data vintage -->
-      <span class="hero__stamp"><span class="dot"></span>2026 tax year · rates current as of <span id="stamp-date">July 2026</span></span>
-      <h1>Your marginal rate is <em>not</em> your real tax rate.</h1>
+      <span class="hero__stamp"><span class="dot"></span>2026 tax year · federal rates checked <span id="stamp-date">December 2026</span></span>
+      <h1>What is my tax rate?</h1>
+      <p class="hero__hook">Your marginal rate is <em>not</em> your real tax rate.</p>
       <p class="hero__sub">Most people quote the bracket they land in and assume that's what they pay. It isn't — not even close. Enter your income and see the gap for yourself.</p>
+      <p class="hero__byline">Who built this: <a href="https://x.com/whatsmytaxrate" rel="noopener">@WhatsMyTaxRate</a>.</p>
     </div>
 
     <div class="calc">
@@ -107,29 +207,93 @@
                      spellcheck="false" value="75,000" aria-describedby="income-help">
             </div>
             <p id="income-help" class="sr-only">Enter your total yearly income before any taxes or deductions are taken out.</p>
-            <div class="chips" id="quickpicks" role="group" aria-label="Common income amounts"></div>
+            <div class="chips" id="quickpicks" role="group" aria-label="Common income amounts">
+              <button type="button" class="chip" data-income="50000" aria-pressed="false">$50k</button>
+              <button type="button" class="chip" data-income="75000" aria-pressed="true">$75k</button>
+              <button type="button" class="chip" data-income="100000" aria-pressed="false">$100k</button>
+              <button type="button" class="chip" data-income="150000" aria-pressed="false">$150k</button>
+              <button type="button" class="chip" data-income="250000" aria-pressed="false">$250k</button>
+            </div>
           </div>
 
           <fieldset class="field">
             <legend class="field__legend">Filing status</legend>
-            <div class="segs" id="status" role="radiogroup" aria-label="Filing status"></div>
+            <div class="segs" id="status" role="radiogroup" aria-label="Filing status">
+              <button type="button" class="seg" role="radio" data-status="single" aria-checked="true" tabindex="0">Single</button>
+              <button type="button" class="seg" role="radio" data-status="mfj" aria-checked="false" tabindex="-1">Married, joint</button>
+              <button type="button" class="seg" role="radio" data-status="hoh" aria-checked="false" tabindex="-1">Head of household</button>
+              <button type="button" class="seg" role="radio" data-status="mfs" aria-checked="false" tabindex="-1">Married, separate</button>
+            </div>
           </fieldset>
 
           <div class="field">
             <label for="state">State</label>
             <div class="selectwrap">
-              <select id="state"></select>
+              <select id="state">
+              <option value="AL">Alabama</option>
+              <option value="AK">Alaska</option>
+              <option value="AZ">Arizona</option>
+              <option value="AR">Arkansas</option>
+              <option value="CA">California</option>
+              <option value="CO">Colorado</option>
+              <option value="CT">Connecticut</option>
+              <option value="DE">Delaware</option>
+              <option value="DC">District of Columbia</option>
+              <option value="FL">Florida</option>
+              <option value="GA">Georgia</option>
+              <option value="HI">Hawaii</option>
+              <option value="ID">Idaho</option>
+              <option value="IL">Illinois</option>
+              <option value="IN">Indiana</option>
+              <option value="IA">Iowa</option>
+              <option value="KS">Kansas</option>
+              <option value="KY">Kentucky</option>
+              <option value="LA">Louisiana</option>
+              <option value="ME">Maine</option>
+              <option value="MD">Maryland</option>
+              <option value="MA">Massachusetts</option>
+              <option value="MI">Michigan</option>
+              <option value="MN">Minnesota</option>
+              <option value="MS">Mississippi</option>
+              <option value="MO">Missouri</option>
+              <option value="MT">Montana</option>
+              <option value="NE">Nebraska</option>
+              <option value="NV">Nevada</option>
+              <option value="NH">New Hampshire</option>
+              <option value="NJ">New Jersey</option>
+              <option value="NM">New Mexico</option>
+              <option value="NY">New York</option>
+              <option value="NC" selected>North Carolina</option>
+              <option value="ND">North Dakota</option>
+              <option value="OH">Ohio</option>
+              <option value="OK">Oklahoma</option>
+              <option value="OR">Oregon</option>
+              <option value="PA">Pennsylvania</option>
+              <option value="PR">Puerto Rico</option>
+              <option value="RI">Rhode Island</option>
+              <option value="SC">South Carolina</option>
+              <option value="SD">South Dakota</option>
+              <option value="TN">Tennessee</option>
+              <option value="TX">Texas</option>
+              <option value="UT">Utah</option>
+              <option value="VT">Vermont</option>
+              <option value="VA">Virginia</option>
+              <option value="WA">Washington</option>
+              <option value="WV">West Virginia</option>
+              <option value="WI">Wisconsin</option>
+              <option value="WY">Wyoming</option>
+            </select>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
             <!-- FIX #17 — explicit local-tax disclosure -->
-            <p class="localnote" id="localnote" hidden>
+            <p class="localnote" id="localnote">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
                 <path d="M12 8v5M12 16.5v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
               </svg>
-              <span id="localnote-text"></span>
+              <span id="localnote-text">Flat 3.99% for 2026, down from 4.25% in 2025. Further trigger-based cuts are possible from 2027.</span>
             </p>
           </div>
         </div>
@@ -139,7 +303,7 @@
           <div class="pair">
             <div class="pair__cell">
               <span class="pair__label">Federal effective rate<br>what you actually pay</span>
-              <span class="pair__val pair__val--eff num" id="fed-eff">—</span>
+              <span class="pair__val pair__val--eff num" id="fed-eff">10.2%</span>
             </div>
             <div class="pair__arrow" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
@@ -148,20 +312,30 @@
             </div>
             <div class="pair__cell">
               <span class="pair__label">Federal marginal rate<br>tax on your next dollar</span>
-              <span class="pair__val num" id="fed-marg">—</span>
+              <span class="pair__val num" id="fed-marg">22%</span>
             </div>
           </div>
 
-          <p class="gapnote" id="gapnote">—</p>
+          <p class="gapnote" id="gapnote">You sit in the <b>22% bracket</b>, but you pay <b>10.2%</b> of your income in federal tax — a gap of <b>11.8%</b>. That gap is the standard deduction plus every lower bracket your income passed through on the way up.</p>
 
           <div class="allin">
             <span class="allin__l">All-in effective rate <span style="color:var(--ink-3);font-weight:600">(federal + FICA + state)</span></span>
-            <span class="allin__v num" id="allin">—</span>
+            <span class="allin__v num" id="allin">21.2%</span>
           </div>
 
           <div class="splitbar">
-            <div class="splitbar__track" id="splitbar" role="img" aria-label="Split of gross income between taxes and take-home pay"></div>
-            <div class="splitbar__key" id="splitkey"></div>
+            <div class="splitbar__track" id="splitbar" role="img" aria-label="Split of gross income between taxes and take-home pay">
+              <div class="splitbar__seg" style="width:10.227%;background:var(--c-federal)"></div>
+              <div class="splitbar__seg" style="width:7.650%;background:var(--c-fica)"></div>
+              <div class="splitbar__seg" style="width:3.312%;background:var(--c-state)"></div>
+              <div class="splitbar__seg" style="width:78.812%;background:var(--take)"></div>
+            </div>
+            <div class="splitbar__key" id="splitkey">
+              <span><i style="background:var(--c-federal)"></i>Federal $7,670</span>
+              <span><i style="background:var(--c-fica)"></i>FICA $5,738</span>
+              <span><i style="background:var(--c-state)"></i>North Carolina $2,484</span>
+              <span><i style="background:var(--take)"></i>Take-home $59,109</span>
+            </div>
           </div>
         </div>
       </div>
@@ -194,7 +368,14 @@
       <h2>Where every dollar goes</h2>
       <p class="section__lead">Three separate taxes come out of a W-2 paycheck, and they work nothing alike. Federal income tax is progressive. FICA is flat until it stops. State tax depends entirely on where you live.</p>
     </div>
-    <div class="breakdown" id="breakdown-cards"></div>
+    <div class="breakdown" id="breakdown-cards">
+      <div class="bd bd--federal"><div class="bd__name">Federal income tax</div><div class="bd__sub">Progressive brackets</div><div class="bd__amt num">$7,670</div><div class="bd__pct num">10.2% effective</div></div>
+      <div class="bd bd--fica"><div class="bd__name">FICA</div><div class="bd__sub">Social Security + Medicare</div><div class="bd__amt num">$5,738</div><div class="bd__pct num">7.6% effective</div></div>
+      <div class="bd bd--state"><div class="bd__name">North Carolina tax</div><div class="bd__sub">State income tax</div><div class="bd__amt num">$2,484</div><div class="bd__pct num">3.3% effective</div></div>
+      <div class="bd bd--total"><div class="bd__name">Total tax</div><div class="bd__sub">All three combined</div><div class="bd__amt num">$15,891</div><div class="bd__pct num">21.2% effective</div></div>
+      <div class="bd bd--take"><div class="bd__name">Take-home pay</div><div class="bd__sub">What actually reaches you</div><div class="bd__amt num">$59,109</div><div class="bd__pct num">78.8% of gross</div></div>
+    </div>
+    <p class="section__more"><a href="/marginal-vs-effective-tax-rate">Why 22% marginal is 10.2% effective</a></p>
   </div>
 </section>
 
@@ -205,21 +386,26 @@
   <div class="wrap">
     <div class="section__head">
       <h2>How your federal tax is actually calculated</h2>
-      <p class="section__lead">Your income fills the low brackets first. Only the money above each threshold is taxed at the higher rate — which is why landing in the 22% bracket does not mean paying 22%.</p>
+      <p class="section__lead">Your income fills the low brackets first. Only the money above each threshold is taxed at the higher rate — which is why landing in the 22% bracket does not mean paying 22%. The static table below is the default example: single, $75,000, North Carolina.</p>
+      <p class="section__more"><a href="/federal-tax-brackets-2026">2026 federal tax brackets for every filing status</a></p>
     </div>
 
     <!-- Shown instead of the federal bracket table when federal tax is excluded (Puerto Rico). -->
     <div class="card prcard" id="brk-pr" hidden>
-      <h3 class="prcard__h">Your federal income tax here is $0.</h3>
+      <p class="prcard__h">Your federal income tax here is $0.</p>
       <p class="prcard__p">As a bona fide Puerto Rico resident, your Puerto-Rico-source wages are excluded from US federal income tax under <b>IRC §933</b> — they never appear on a federal return. So these federal brackets simply don’t apply to that income. What you actually pay on those wages is <b>Puerto Rico’s own income tax</b> (shown in your breakdown) plus <b>FICA</b>, which still comes out just like on the mainland. The Act 60 section below explains where the famous 0% and 4% rates really apply.</p>
     </div>
 
     <div class="card" id="brk-card">
       <!-- FIX #15 — segment widths are strictly proportional to dollars taxed -->
       <div class="fill">
-        <div class="fill__track" id="fill-track" role="img" aria-label="Proportional view of your taxable income across federal brackets"></div>
-        <div class="fill__scale"><span>$0</span><span class="num" id="fill-max">—</span></div>
-        <p class="fill__cap" id="fill-cap">—</p>
+        <div class="fill__track" id="fill-track" role="img" aria-label="Proportional view of your taxable income across federal brackets">
+          <div class="fill__seg" style="width:21.053%;background:#E9DFF7;color:#2E1140" title="10% on $12,400">10%</div>
+          <div class="fill__seg" style="width:64.516%;background:#D2BEF0;color:#2E1140" title="12% on $38,000">12%</div>
+          <div class="fill__seg" style="width:14.431%;background:#B292E4;color:#221033" title="22% on $8,500">22%</div>
+        </div>
+        <div class="fill__scale"><span>$0</span><span class="num" id="fill-max">$58,900 taxable</span></div>
+        <p class="fill__cap" id="fill-cap">Your $75,000 gross, minus the $16,100 standard deduction, leaves <b>$58,900</b> of taxable income. Segment widths are proportional to the dollars taxed in each bracket.</p>
       </div>
 
       <div class="tablewrap">
@@ -233,16 +419,59 @@
               <th scope="col" class="r">Tax owed here</th>
             </tr>
           </thead>
-          <tbody id="brk-body"></tbody>
+          <tbody id="brk-body">
+            <tr>
+              <td><span class="swatch" style="background:#E9DFF7"></span>$0 – $12,400</td>
+              <td class="num">10%</td>
+              <td class="r num">$12,400</td>
+              <td class="r num">$1,240</td>
+            </tr>
+            <tr>
+              <td><span class="swatch" style="background:#D2BEF0"></span>$12,400 – $50,400</td>
+              <td class="num">12%</td>
+              <td class="r num">$38,000</td>
+              <td class="r num">$4,560</td>
+            </tr>
+            <tr>
+              <td><span class="swatch" style="background:#B292E4"></span>$50,400 – $105,700<span class="brk__here">your bracket</span></td>
+              <td class="num">22%</td>
+              <td class="r num">$8,500</td>
+              <td class="r num">$1,870</td>
+            </tr>
+            <tr class="is-empty">
+              <td><span class="swatch" style="background:#8759CC"></span>$105,700 – $201,775</td>
+              <td class="num">24%</td>
+              <td class="r num">—</td>
+              <td class="r num">—</td>
+            </tr>
+            <tr class="is-empty">
+              <td><span class="swatch" style="background:#6D3A9E"></span>$201,775 – $256,225</td>
+              <td class="num">32%</td>
+              <td class="r num">—</td>
+              <td class="r num">—</td>
+            </tr>
+            <tr class="is-empty">
+              <td><span class="swatch" style="background:#4E2470"></span>$256,225 – $640,600</td>
+              <td class="num">35%</td>
+              <td class="r num">—</td>
+              <td class="r num">—</td>
+            </tr>
+            <tr class="is-empty">
+              <td><span class="swatch" style="background:#2E1140"></span>$640,600+</td>
+              <td class="num">37%</td>
+              <td class="r num">—</td>
+              <td class="r num">—</td>
+            </tr>
+          </tbody>
           <tfoot>
             <tr>
               <td colspan="3">Total federal income tax</td>
-              <td class="r num" id="brk-total">—</td>
+              <td class="r num" id="brk-total">$7,670</td>
             </tr>
           </tfoot>
         </table>
       </div>
-      <p class="source" id="brk-source">—</p>
+      <p class="source" id="brk-source">2026 brackets and the $16,100 standard deduction per <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener">IRS Rev. Proc. 2025-32</a>. Ordinary income only. <a href="/federal-tax-brackets-2026">Full tables for every filing status</a>.</p>
     </div>
   </div>
 </section>
@@ -253,7 +482,7 @@
 <section class="section section--tint" id="act60" hidden>
   <div class="wrap">
     <div class="section__head">
-      <h2>Puerto Rico &amp; Act 60: what actually happens to your paycheck</h2>
+      <p class="section__title">Puerto Rico &amp; Act 60: what actually happens to your paycheck</p>
       <p class="section__lead">You’ve probably heard some version of “move to Puerto Rico and pay 4% on everything.” For a salary, that isn’t how it works — and the difference is worth understanding before it drives a decision. Here’s the real picture, by type of income.</p>
     </div>
 
@@ -276,17 +505,17 @@
     </div>
 
     <div class="callout">
-      <h4>So the myth, plainly</h4>
+      <p class="callout__title">So the myth, plainly</p>
       <p>“I’ll pay 4% on my paycheck” conflates three separate things: a <b>0% investor rate</b> on investment income, a <b>4% corporate rate</b> on export-services profit, and your <b>salary — which is taxed at Puerto Rico’s regular rates</b>. A plain W-2 earner who moves to Puerto Rico gets the federal §933 exclusion and still owes full PR income tax on wages, plus FICA.</p>
     </div>
 
     <div class="a60two">
       <div class="callout" style="background:var(--bg-alt);border-left-color:var(--ink-3)">
-        <h4>It hinges on being a bona fide resident</h4>
+        <p class="callout__title">It hinges on being a bona fide resident</p>
         <p>The benefits require genuinely living there (IRC §937): roughly <b>183 days a year in Puerto Rico</b>, your main home and work there, and closer ties to the island than anywhere else. The investor decree also asks for an annual charitable donation, buying a home within two years, and filing fees. The IRS has an active enforcement campaign focused on people who claim residency without the substance — so this is about actually moving, not paperwork.</p>
       </div>
       <div class="callout" style="background:var(--bg-alt);border-left-color:var(--warn)">
-        <h4>The 0% window is closing for new investors</h4>
+        <p class="callout__title">The 0% window is closing for new investors</p>
         <p>New individual-investor decrees filed on or after <b>January 1, 2027</b> are set to face a <b>4% tax on investment income instead of 0%</b>. Applications filed by the end of 2026 can still lock in the current 0%. The details of the reform are still settling — a reason to confirm current law before acting.</p>
       </div>
     </div>
@@ -303,6 +532,7 @@
     <div class="section__head">
       <h2>Why your paycheck makes it look worse</h2>
       <p class="section__lead">Two things conspire here. First, people quote their <em>marginal</em> rate as if it applied to every dollar. Second, what comes out of your paycheck is only an <em>estimate</em> your employer makes on the IRS's behalf — and it is usually too high. The two are settled up in April.</p>
+      <p class="section__more"><a href="/marginal-vs-effective-tax-rate">Marginal rate vs. effective rate, with the arithmetic</a></p>
     </div>
 
     <div class="compare">
@@ -319,12 +549,12 @@
     </div>
 
     <div class="callout">
-      <h4>A refund is not a bonus. It's your own money coming back.</h4>
+      <h3>A refund is not a bonus. It's your own money coming back.</h3>
       <p id="wh-refund">—</p>
     </div>
 
     <div class="callout" style="background:var(--bg-alt);border-left-color:var(--ink-3)">
-      <h4>Why over-withholding happens</h4>
+      <h3>Why over-withholding happens</h3>
       <p>Withholding tables assume every paycheck is typical and that you take only the standard deduction. If you started mid-year, worked two jobs, got a raise, have a working spouse, or claimed nothing on your W-4, the tables will usually take too much. You can correct it — Form W-4 Step 4(b) lets you account for deductions, and Step 3 for credits. Getting it right means a bigger paycheck all year instead of a lump sum in April.</p>
     </div>
   </div>
@@ -338,6 +568,7 @@
     <div class="section__head">
       <h2>"My bonus got destroyed"</h2>
       <p class="section__lead">It didn't. <strong>Bonuses aren't taxed differently than your salary — they're simply withheld differently.</strong> Because the IRS treats a bonus as <em>supplemental wages</em>, your employer often takes more tax upfront than they would from a regular paycheck. When you file, the bonus is added to the rest of your income and taxed at your normal marginal rate, and anything over-withheld comes back as part of your refund.</p>
+      <p class="section__more"><a href="/bonus-withholding">Bonus withholding vs. the tax you actually owe</a></p>
     </div>
 
     <div class="bonusbar">
@@ -372,12 +603,12 @@
     </div>
 
     <div class="callout">
-      <h4>The rule to remember</h4>
+      <h3>The rule to remember</h3>
       <p>A bonus is ordinary income. It stacks on top of your salary and is taxed at your marginal rate — the same as every other dollar you earn. Both withholding methods are just estimates the payroll system makes on the day. Withhold too much and the difference comes back in your refund; too little and you settle up in April. The aggregate method is the usual culprit behind a bonus that looks like it lost half its value, because it briefly pretends you earn that much <em>every</em> pay period.</p>
     </div>
 
     <div class="callout" style="background:var(--bg-alt);border-left-color:var(--ink-3)">
-      <h4>Above $1 million</h4>
+      <h3>Above $1 million</h3>
       <p>Supplemental wages over $1 million in a calendar year are withheld at a mandatory flat <b>37%</b> — the top federal rate — on the portion above that threshold. Your employer has no discretion there, and the percentage method is required for it.</p>
     </div>
   </div>
@@ -495,6 +726,7 @@
     <div class="section__head">
       <h2>Should you itemize?</h2>
       <p class="section__lead">Everyone gets the <b>standard deduction</b> for free — a flat amount subtracted before tax, no receipts. You’d only <em>itemize</em> if your deductible expenses add up to more than that. Two 2026 changes shifted the math: a much bigger cap on state-and-local taxes, and a new floor on charitable gifts. Enter your numbers and see which way you land.</p>
+      <p class="section__more"><a href="/standard-deduction-2026">2026 standard deduction amounts, by filing status</a></p>
     </div>
 
     <div class="itemize">
@@ -585,7 +817,7 @@
     <div class="lever" id="credit-cards"></div>
 
     <div class="callout">
-      <h4>Where charitable giving actually fits</h4>
+      <h3>Where charitable giving actually fits</h3>
       <p>Charitable donations are a <strong>deduction</strong>, not a credit — and an <em>itemized</em> one, which means they only help if all your itemized deductions together beat the standard deduction of <b id="chr-std">—</b>. For most W-2 earners they don't, so the donation costs full price. When itemizing does make sense, the deduction is worth your marginal rate: a $1,000 gift reduces your tax by about <b id="chr-val">—</b>. It's the cleanest illustration of the rule that a deduction's value scales with your bracket, while a credit's never does.</p>
     </div>
   </div>
@@ -633,6 +865,49 @@
   </div>
 </section>
 
+<section class="section" id="guides">
+  <div class="wrap">
+    <div class="section__head">
+      <h2>Read the 2026 guides</h2>
+      <p class="section__lead">The same figures as the calculator, written out so you can read them without running the tool. Ordinary wage income, 2026 tax year.</p>
+    </div>
+    <div class="guides">
+      <a href="/federal-tax-brackets-2026"><strong>2026 federal tax brackets</strong><span>All four filing statuses, plus the $75,000 single example that fills the table above.</span></a>
+      <a href="/marginal-vs-effective-tax-rate"><strong>Marginal vs. effective rate</strong><span>Why a 22% bracket is a 10.2% federal effective rate on $75,000 of single wages.</span></a>
+      <a href="/standard-deduction-2026"><strong>2026 standard deduction</strong><span>$16,100 single, $32,200 joint, $24,150 head of household, from Rev. Proc. 2025-32.</span></a>
+      <a href="/bonus-withholding"><strong>Bonus withholding</strong><span>The flat 22% is withholding. The bonus is still ordinary income.</span></a>
+      <a href="/faq"><strong>Short FAQ</strong><span>The questions this page already answers, in one place.</span></a>
+      <a href="/tax-glossary"><strong>Tax glossary</strong><span>Thirty-one terms, from AGI to withholding, in plain language.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="faq">
+  <div class="wrap">
+    <div class="section__head">
+      <h2>Questions this page answers</h2>
+      <p class="section__lead">The numbers are the default example already filled in above: single, North Carolina, $75,000 of wages, 2026.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is my marginal rate what I actually pay?</h3>
+      <p>No. Your marginal rate is the tax on your next dollar — the bracket you have reached. Your effective rate is federal income tax divided by your gross income. A single filer with $75,000 of wages in 2026, taking the $16,100 standard deduction, has $58,900 of taxable income and owes $7,670 in federal income tax. That is a 22% marginal rate and a 10.2% federal effective rate.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does landing in the 22% bracket tax all of my income at 22%?</h3>
+      <p>No. Only the dollars above each threshold are taxed at the higher rate. In that $75,000 single example, $12,400 of taxable income is taxed at 10%, the next $38,000 at 12%, and $8,500 at 22%.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Why does my paycheck look worse than my real tax rate?</h3>
+      <p>What comes out of a paycheck is an estimate your employer makes for the IRS, not your final tax. The tables assume a typical paycheck and the standard deduction, and they often take too much. The difference comes back when you file. A refund is your own money coming back, not a bonus.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are bonuses taxed at a higher rate than salary?</h3>
+      <p>No. A bonus is ordinary income. It is taxed at your marginal rate when you file. Employers often withhold a flat 22% on supplemental wages under $1 million, and 37% on the portion above that. Withholding is not a separate tax, and anything over-withheld comes back in the refund.</p>
+    </div>
+    <p class="section__more"><a href="/faq">The rest of the FAQ</a></p>
+  </div>
+</section>
+
 </main>
 
 <!-- ======================================================================
@@ -642,7 +917,7 @@
   <div class="wrap">
     <div class="footer__grid">
       <div>
-        <h4>What's My Tax Rate?</h4>
+        <p class="footer__title">What's My Tax Rate?</p>
         <p style="line-height:1.65">A free, plain-language explainer for W-2 earners who want to understand what they actually pay — and why the number on their paycheck looks so much worse.</p>
         <p style="margin-top:14px">
           <button class="btn btn--ghost btn-share" type="button" data-share>Share this result</button>
@@ -650,7 +925,7 @@
         </p>
       </div>
       <div>
-        <h4>Sections</h4>
+        <p class="footer__title">Sections</p>
         <ul>
           <li><a href="#breakdown">Where your money goes</a></li>
           <li><a href="#brackets">How brackets work</a></li>
@@ -660,11 +935,18 @@
           <li><a href="#deductions">Deductions</a></li>
           <li><a href="#credits">Credits</a></li>
           <li><a href="#retirement">Social Security</a></li>
+          <li><a href="/federal-tax-brackets-2026">2026 federal brackets</a></li>
+          <li><a href="/marginal-vs-effective-tax-rate">Marginal vs. effective</a></li>
+          <li><a href="/standard-deduction-2026">2026 standard deduction</a></li>
+          <li><a href="/bonus-withholding">Bonus withholding</a></li>
+          <li><a href="/faq">FAQ</a></li>
           <li><a href="/tax-glossary">Tax glossary</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/privacy">Privacy</a></li>
         </ul>
       </div>
       <div>
-        <h4>Sources</h4>
+        <p class="footer__title">Sources</p>
         <ul>
           <li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener">IRS Rev. Proc. 2025-32</a> — 2026 brackets &amp; deductions</li>
           <li><a href="https://www.ssa.gov/oact/cola/cbb.html" rel="noopener">SSA</a> — Social Security wage base</li>
@@ -678,21 +960,22 @@
       <p><strong>For educational purposes only. This is not tax or financial advice.</strong></p>
       <p style="margin-top:9px">Calculations assume wage (W-2) income only and the standard deduction, for the <span id="foot-year">2026</span> tax year. They exclude local and municipal income taxes, the Alternative Minimum Tax, the Net Investment Income Tax, capital gains and qualified dividend rates, self-employment tax, itemized deductions, and most credits. Your actual liability will differ. Consult a qualified tax professional before acting on anything here.</p>
       <p style="margin-top:9px">This site uses privacy-preserving analytics and Google Ads measurement. The income and contribution figures you enter stay in your browser — they are never sent to our analytics or advertising tags, which only ever see your state and filing status.</p>
-      <p style="margin-top:9px">State rates and deductions verified <span id="foot-updated">July 2026</span>. © <span id="foot-copy">2026</span> whatsmytaxrate.com</p>
+      <p style="margin-top:9px">Federal brackets, the standard deduction, and the Social Security wage base checked <span id="foot-updated">December 2026</span> against <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener">IRS Rev. Proc. 2025-32</a> and the <a href="https://www.ssa.gov/oact/cola/cbb.html" rel="noopener">SSA</a>. State rates last verified July 2026. © <span id="foot-copy">2026</span> whatsmytaxrate.com</p>
+      <p style="margin-top:9px">Who built this: <a href="https://x.com/whatsmytaxrate" rel="noopener">@WhatsMyTaxRate</a>.</p>
     </div>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js"></script>
-<script src="states.js"></script>
-<script src="app.js"></script>
+<script defer src="data.js?v=4"></script>
+<script defer src="states.js?v=4"></script>
+<script defer src="app.js?v=4"></script>
 
 <!-- Vercel Web Analytics — cookieless, no consent banner needed.
      analytics.js redacts income and contribution amounts from the URL before
      any beacon is sent. See that file for why. -->
-<script src="analytics.js"></script>
+<script defer src="analytics.js?v=4"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

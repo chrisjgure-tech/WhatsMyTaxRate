@@ -1,0 +1,77 @@
+# What's My Tax Rate?
+
+> Free educational calculator for the 2026 U.S. tax year. It shows the federal effective rate next to the marginal bracket, then adds employee FICA and state income tax, for W-2 wages and the basic standard deduction.
+
+This file is a summary for answer engines. It is not tax advice. Federal brackets, the basic standard deduction, and the Social Security wage base below were checked in December 2026 against the sources named. State income-tax tables inside the calculator were last verified in July 2026 and were not re-audited line by line for this file.
+
+## The tool
+
+- Compares the federal marginal rate (the bracket on the next dollar) with the federal effective rate (federal income tax divided by gross income).
+- Adds employee FICA and the selected state's income tax. The all-in effective rate is those three taxes divided by gross income.
+- Runs in the browser. A default worked example is in the home page HTML: single, North Carolina, $75,000 of wages.
+- Leaves out local income taxes, the alternative minimum tax, the net investment income tax, long-term capital-gains rates, self-employment tax, the extra standard deduction for age or blindness, and most credits.
+
+## 2026 vintage
+
+- Tax year: 2026
+- Federal brackets and the basic standard deduction: IRS Revenue Procedure 2025-32, https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+- Social Security wage base: $184,500. Employee Social Security tax is 6.2% up to that wage base. Employee Medicare tax is 1.45%, plus 0.9% Additional Medicare Tax above the statutory threshold. https://www.ssa.gov/oact/cola/cbb.html
+- Supplemental wage withholding, from IRS Publication 15: a flat 22% on supplemental wages under $1 million in the year, and 37% on the portion above $1 million. Withholding is not the tax owed.
+- 2026 SALT deduction limit: $40,400 ($20,200 if married filing separately), reduced when modified adjusted gross income is over $505,000 ($252,500 if married filing separately), and not reduced below $10,000 ($5,000 if married filing separately). https://www.irs.gov/forms-pubs/correction-to-state-and-local-income-tax-deduction-amount-in-the-2026-form-1040-es
+- State rate tables: Tax Foundation, https://taxfoundation.org/data/all/state/state-income-tax-rates/ — last checked for this site in July 2026.
+
+## Basic standard deduction, 2026
+
+- Single: $16,100
+- Married filing jointly: $32,200
+- Head of household: $24,150
+- Married filing separately: $16,100
+
+Additional standard deduction for age 65 or blindness: $1,650, or $2,050 if unmarried and not a surviving spouse. The calculator does not add that amount.
+
+## Federal ordinary-income brackets, 2026
+
+Taxable income. Head of household's 24% bracket ends at $201,750. Single and married filing separately end that bracket at $201,775.
+
+- Single: 10% to $12,400; 12% to $50,400; 22% to $105,700; 24% to $201,775; 32% to $256,225; 35% to $640,600; 37% above that.
+- Married filing jointly: 10% to $24,800; 12% to $100,800; 22% to $211,400; 24% to $403,550; 32% to $512,450; 35% to $768,700; 37% above that.
+- Married filing separately: same thresholds as single through 32%, then 35% to $384,350 and 37% above that.
+- Head of household: 10% to $17,700; 12% to $67,450; 22% to $105,700; 24% to $201,750; 32% to $256,200; 35% to $640,600; 37% above that.
+
+## Worked example
+
+Single filer, $75,000 of wages, basic standard deduction, no other adjustments.
+
+- Taxable income: $75,000 − $16,100 = $58,900
+- Tax: 10% × $12,400 = $1,240; 12% × $38,000 = $4,560; 22% × $8,500 = $1,870
+- Federal income tax: $7,670
+- Marginal rate: 22%
+- Federal effective rate: $7,670 ÷ $75,000 = 10.2%
+
+On the calculator's North Carolina tables, employee FICA on this income is $5,738 and state income tax is $2,484. All-in effective rate: 21.2%. Take-home: $59,109. Those two state and FICA displays are rounded to the nearest dollar the way the page rounds.
+
+## Definitions
+
+- Marginal tax rate: the rate on the next dollar.
+- Effective tax rate: tax divided by income. On this site, the federal figure uses gross income as the denominator.
+- FICA: employee Social Security and Medicare tax. Separate from income tax.
+- Withholding: the employer's estimate. A refund is over-withheld tax coming back.
+- Supplemental wages: bonuses and similar pay. Withheld differently, taxed as ordinary income.
+- Standard deduction: the no-receipts subtraction in front of the brackets.
+
+## Pages
+
+- https://whatsmytaxrate.com/
+- https://whatsmytaxrate.com/federal-tax-brackets-2026
+- https://whatsmytaxrate.com/marginal-vs-effective-tax-rate
+- https://whatsmytaxrate.com/standard-deduction-2026
+- https://whatsmytaxrate.com/bonus-withholding
+- https://whatsmytaxrate.com/faq
+- https://whatsmytaxrate.com/tax-glossary
+- https://whatsmytaxrate.com/about
+- https://whatsmytaxrate.com/privacy
+
+## Publisher
+
+What's My Tax Rate
+https://x.com/whatsmytaxrate

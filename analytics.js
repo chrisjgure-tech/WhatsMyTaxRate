@@ -11,8 +11,8 @@
 
    Shipping that to an analytics backend would mean logging strangers'
    salaries and retirement balances. `beforeSend` strips every financial
-   parameter before the beacon leaves the browser. Only `state` and `status`
-   survive: useful in aggregate, and they identify nobody.
+   parameter before the beacon leaves the browser. State, filing status, and
+   the non-dollar toggles can remain. The dollar amounts do not.
 
    Requires Web Analytics to be enabled in the Vercel dashboard
    (Project → Analytics → Enable). The companion script 404s when running
@@ -21,7 +21,10 @@
 (function () {
   'use strict';
 
-  var SENSITIVE = ['income', 'k401', 'hsa', 'fsa', 'dcfsa', 'ira'];
+  // Same financial query keys ads.js strips, so a beacon cannot keep a
+  // salary, benefit, contribution, or itemized amount. State, filing status,
+  // and the non-dollar toggles (age band, HSA coverage, both spouses) stay.
+  var SENSITIVE = ['income', 'ss', 'oi', 'k401', 'hsa', 'fsa', 'dcfsa', 'ira', 'pt', 'mi', 'ch', 'med'];
 
   window.va = window.va || function () {
     (window.vaq = window.vaq || []).push(arguments);

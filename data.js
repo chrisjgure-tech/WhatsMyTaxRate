@@ -10,7 +10,10 @@
 window.TAX_FEDERAL = {
 
   taxYear: 2026,
-  dataAsOf: 'July 2026',
+  // Federal brackets, the basic standard deduction, and the Social Security
+  // wage base were checked against IRS Rev. Proc. 2025-32 and the SSA in
+  // December 2026. State tables were not re-audited then; the footer says so.
+  dataAsOf: 'December 2026',
 
   // Hard ceiling on the income input, so the page can never render a
   // nine-figure fantasy that makes the whole tool look broken.
@@ -41,8 +44,8 @@ window.TAX_FEDERAL = {
       { rate: 0.10, min: 0,      max: 17700 },
       { rate: 0.12, min: 17700,  max: 67450 },
       { rate: 0.22, min: 67450,  max: 105700 },
-      { rate: 0.24, min: 105700, max: 201775 },
-      { rate: 0.32, min: 201775, max: 256200 },
+      { rate: 0.24, min: 105700, max: 201750 },
+      { rate: 0.32, min: 201750, max: 256200 },
       { rate: 0.35, min: 256200, max: 640600 },
       { rate: 0.37, min: 640600, max: null }
     ],

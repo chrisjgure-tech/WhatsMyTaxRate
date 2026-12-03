@@ -21,10 +21,20 @@ site.webmanifest    PWA/home-screen metadata
 og-image.jpg    1200×630 link-preview card (regenerate from og-image.svg)
 tax-glossary.html   /tax-glossary — 31-term SEO/GEO glossary (generated)
 tax-glossary.gen.py one-shot generator: edit TERMS, run, commit the .html
+federal-tax-brackets-2026.html   2026 brackets, all filing statuses
+marginal-vs-effective-tax-rate.html
+standard-deduction-2026.html
+bonus-withholding.html
+faq.html / about.html / privacy.html / 404.html
+llms.txt        plain-text summary for answer engines
 ads.js          Google Ads gtag bootstrap + URL redaction
 netlify.toml    Netlify config: redirects, security headers, caching
-vercel.json     Vercel config: the same headers and caching rules
+vercel.json     Vercel config: the same headers, caching, and www redirect
 robots.txt / sitemap.xml
+
+Stylesheets and scripts are referenced with `?v=4`. That query is the cache
+buster: `vercel.json` tells browsers to keep CSS and JS for a year. Bump the
+query in the HTML when those files change. HTML itself revalidates.
 ```
 
 ---
@@ -104,9 +114,12 @@ rate, a threshold or a limit.
 When the IRS publishes the next revenue procedure (usually late October, one
 year ahead), update in this order:
 
-1. **`TAX_FEDERAL.taxYear`** and **`TAX_FEDERAL.dataAsOf`** — these drive the
-   visible "rates current as of" stamp in the hero and the footer. Update them
-   *first* so the page never claims to be fresher than it is.
+1. **`TAX_FEDERAL.taxYear`** and **`TAX_FEDERAL.dataAsOf`** — these fill the
+   hero stamp ("federal rates checked …") and the same date in the footer.
+   The footer’s “state rates last verified …” sentence is written in
+   `index.html`, not in `dataAsOf`, because the state tables are not
+   re-checked on the same day as the federal revenue procedure. Update
+   `dataAsOf` *first* so the page never claims to be fresher than it is.
 2. **`standardDeduction`** and **`brackets`** — from the new Rev. Proc.
 3. **`fica.ssWageBase`** — from the SSA cost-of-living announcement.
 4. **`shelters`** — the 401(k), HSA, FSA and IRA contribution caps, from the
