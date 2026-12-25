@@ -19,6 +19,7 @@ apple-touch-icon.png / icon-192 / icon-512 / favicon-32 · favicon-48
 social-avatar-512.png / -1024.png   ready-to-upload profile images
 site.webmanifest    PWA/home-screen metadata
 og-image.jpg    1200×630 link-preview card (regenerate from og-image.svg)
+badges/         self-hosted directory badges used in the footer
 tax-glossary.html   /tax-glossary — 31-term SEO/GEO glossary (generated)
 tax-glossary.gen.py one-shot generator: edit TERMS, run, commit the .html
 federal-tax-brackets-2026.html   2026 brackets, all filing statuses
@@ -32,9 +33,9 @@ netlify.toml    Netlify config: redirects, security headers, caching
 vercel.json     Vercel config: the same headers, caching, and www redirect
 robots.txt / sitemap.xml
 
-Stylesheets and scripts are referenced with `?v=4`. That query is the cache
-buster: `vercel.json` tells browsers to keep CSS and JS for a year. Bump the
-query in the HTML when those files change. HTML itself revalidates.
+Stylesheets are referenced with `?v=5` and scripts with `?v=4`. That query is
+the cache buster: `vercel.json` tells browsers to keep CSS and JS for a year.
+Bump the query in the HTML when those files change. HTML itself revalidates.
 ```
 
 ---
