@@ -867,7 +867,7 @@ table.brk tfoot td { font-weight: 800; border-bottom: 0; border-top: 2px solid v
 .footer .wrap > .footer__featured:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .footer__featured .footer__title { margin-bottom: 12px; }
 .footer__badges {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
 }
 .footer__badges a {
   display: inline-flex; line-height: 0; text-decoration: none;
@@ -875,7 +875,7 @@ table.brk tfoot td { font-weight: 800; border-bottom: 0; border-top: 2px solid v
 }
 .footer__badges a:hover { opacity: 1; text-decoration: none; }
 .footer__badges img {
-  display: block; height: 36px; width: auto; max-width: 100%;
+  display: block; height: 34px; width: auto; max-width: 100%;
 }
 .footer__also { margin-top: 12px; font-size: 13px; line-height: 1.55; color: #A79BB6; }
 @media (max-width: 520px) {
