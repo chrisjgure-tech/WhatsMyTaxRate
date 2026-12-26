@@ -862,12 +862,32 @@ table.brk tfoot td { font-weight: 800; border-bottom: 0; border-top: 2px solid v
 .footer__legal { margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); line-height: 1.65; font-size: 13px; }
 .footer__legal strong { color: #E5DAF2; }
 
+/* Directory badges — self-hosted copies plus allowlisted remote SVGs. */
+.footer__featured { margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); }
+.footer .wrap > .footer__featured:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.footer__featured .footer__title { margin-bottom: 12px; }
+.footer__badges {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+}
+.footer__badges a {
+  display: inline-flex; line-height: 0; text-decoration: none;
+  border-radius: 8px; opacity: .94;
+}
+.footer__badges a:hover { opacity: 1; text-decoration: none; }
+.footer__badges img {
+  display: block; height: 34px; width: auto; max-width: 100%;
+}
+.footer__also { margin-top: 12px; font-size: 13px; line-height: 1.55; color: #A79BB6; }
+@media (max-width: 520px) {
+  .footer__badges img { height: 32px; }
+}
+
 /* --------------------------------------------------------------------------
    Print (FIX #9 — a clean printable / save-as-PDF result)
    -------------------------------------------------------------------------- */
 
 @media print {
-  .topbar, .ministrip, .jump, .btn, .toast, .chips, .raise__amts { display: none !important; }
+  .topbar, .ministrip, .jump, .btn, .toast, .chips, .raise__amts, .footer__featured { display: none !important; }
   body { background: #fff; font-size: 12pt; }
   .hero { background: #fff !important; color: var(--ink) !important; padding-top: 0; }
   .hero h1 { color: var(--ink) !important; font-size: 26pt; }
@@ -880,5 +900,6 @@ table.brk tfoot td { font-weight: 800; border-bottom: 0; border-top: 2px solid v
   .section--ink h2, .section--ink .section__lead { color: var(--ink) !important; }
   .footer { background: #fff; color: var(--ink-2); }
   .footer__title, .footer h4, .footer a { color: var(--ink) !important; }
+  .footer__also { color: var(--ink-2); }
   a[href]::after { content: ""; }
 }
