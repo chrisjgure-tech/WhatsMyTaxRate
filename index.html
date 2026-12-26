@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- FIX #5 / #9 — real branding + real metadata, no placeholder text -->
-<title>What's My Tax Rate? — See your real federal, state and FICA tax rate</title>
+<!-- FIX #5 / #9  -  real branding + real metadata, no placeholder text -->
+<title>What's My Tax Rate? | 2026 Tax Calculator</title>
 <meta name="description" content="What is my tax rate in 2026? Compare your federal effective rate with your marginal bracket, plus FICA and state tax. Free calculator for wage earners.">
 <link rel="canonical" href="https://whatsmytaxrate.com/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for answer engines">
@@ -28,19 +28,20 @@
 <meta name="twitter:image" content="https://whatsmytaxrate.com/og-image.jpg">
 <meta name="theme-color" content="#2E1140">
 
-<!-- ?v=4 is the cache buster for CSS and JS. Bump it when those files change.
+<!-- ?v=6 is the cache buster for CSS and JS. Bump it when those files change.
      Favicons stay on ?v=3 until the image files themselves change. -->
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <!-- Google Ads (gtag). ads.js loads the tag only on the production domain and
      redacts income from what's tracked; deferred so it does not block first paint. -->
-<script defer src="ads.js?v=4"></script>
+<script defer src="ads.js?v=6"></script>
 
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=3" sizes="any">
 <link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="preload" href="styles.css?v=6" as="style">
+<link rel="stylesheet" href="styles.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -57,13 +58,20 @@
     {
       "@type": "Organization",
       "@id": "https://whatsmytaxrate.com/#organization",
-      "name": "What's My Tax Rate",
+      "name": "What's My Tax Rate?",
       "url": "https://whatsmytaxrate.com/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://whatsmytaxrate.com/icon-512.png"
+        "url": "https://whatsmytaxrate.com/icon-512.png",
+        "width": 512,
+        "height": 512
       },
-      "sameAs": ["https://x.com/whatsmytaxrate"]
+      "sameAs": [
+        "https://x.com/WhatsMyTaxRate",
+        "https://www.youtube.com/@whatsmytaxrate",
+        "https://www.instagram.com/whatsmytaxrate/",
+        "https://www.tiktok.com/@whatsmytaxrate"
+      ]
     },
     {
       "@type": "WebApplication",
@@ -72,8 +80,11 @@
       "url": "https://whatsmytaxrate.com/",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Web",
-      "browserRequirements": "JavaScript updates the numbers as you type. A worked example for single, North Carolina, $75,000 is in the HTML.",
+      "browserRequirements": "Requires JavaScript. A worked example for single, North Carolina, $75,000 is in the HTML.",
       "isAccessibleForFree": true,
+      "inLanguage": "en-US",
+      "image": "https://whatsmytaxrate.com/og-image.jpg",
+      "screenshot": "https://whatsmytaxrate.com/og-image.jpg",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "description": "Free 2026 calculator comparing federal effective and marginal tax rates for W-2 wages, plus employee FICA and state income tax.",
       "author": { "@id": "https://whatsmytaxrate.com/#organization" },
@@ -185,24 +196,24 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero__head">
-      <!-- FIX (credibility) — visible data vintage -->
+      <!-- FIX (credibility)  -  visible data vintage -->
       <span class="hero__stamp"><span class="dot"></span>2026 tax year · federal rates checked <span id="stamp-date">December 2026</span></span>
       <h1>What is my tax rate?</h1>
       <p class="hero__hook">Your marginal rate is <em>not</em> your real tax rate.</p>
       <p class="hero__sub">Most people quote the bracket they land in and assume that's what they pay. It isn't — not even close. Enter your income and see the gap for yourself.</p>
-      <p class="hero__byline">Who built this: <a href="https://x.com/whatsmytaxrate" rel="noopener">@WhatsMyTaxRate</a>.</p>
+      <p class="hero__byline">Who built this: <a href="https://x.com/WhatsMyTaxRate" rel="noopener">@WhatsMyTaxRate</a>.</p>
     </div>
 
     <div class="calc">
       <div class="calc__grid">
 
-        <!-- ---------------- Inputs ---------------- -->
+        <!-- ================ Inputs ================ -->
         <div class="calc__inputs">
           <div class="field">
             <label for="income">Gross annual income</label>
             <div class="income">
               <span class="income__sym" aria-hidden="true">$</span>
-              <!-- FIX — numeric keypad on mobile, properly labelled -->
+              <!-- FIX  -  numeric keypad on mobile, properly labelled -->
               <input id="income" type="text" inputmode="numeric" autocomplete="off"
                      spellcheck="false" value="75,000" aria-describedby="income-help">
             </div>
@@ -287,7 +298,7 @@
                 <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-            <!-- FIX #17 — explicit local-tax disclosure -->
+            <!-- FIX #17  -  explicit local-tax disclosure -->
             <p class="localnote" id="localnote">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
@@ -298,7 +309,7 @@
           </div>
         </div>
 
-        <!-- ---------------- Result: the like-for-like pairing (FIX #1) ---------------- -->
+        <!-- ================ Result: the like-for-like pairing (FIX #1) ================ -->
         <div class="calc__result">
           <div class="pair">
             <div class="pair__cell">
@@ -340,7 +351,7 @@
         </div>
       </div>
 
-      <!-- ---------------- "What if I earn more?" (FIX #13) ---------------- -->
+      <!-- ================ "What if I earn more?" (FIX #13) ================ -->
       <div class="raise">
         <div class="raise__top">
           <span class="raise__q">What if I earn more?</span>
@@ -397,7 +408,7 @@
     </div>
 
     <div class="card" id="brk-card">
-      <!-- FIX #15 — segment widths are strictly proportional to dollars taxed -->
+      <!-- FIX #15  -  segment widths are strictly proportional to dollars taxed -->
       <div class="fill">
         <div class="fill__track" id="fill-track" role="img" aria-label="Proportional view of your taxable income across federal brackets">
           <div class="fill__seg" style="width:21.053%;background:#E9DFF7;color:#2E1140" title="10% on $12,400">10%</div>
@@ -477,12 +488,12 @@
 </section>
 
 <!-- ======================================================================
-     Puerto Rico / Act 60 — shown only when Puerto Rico is selected
+     Puerto Rico / Act 60  -  shown only when Puerto Rico is selected
      ====================================================================== -->
 <section class="section section--tint" id="act60" hidden>
   <div class="wrap">
     <div class="section__head">
-      <p class="section__title">Puerto Rico &amp; Act 60: what actually happens to your paycheck</p>
+      <h2>Puerto Rico &amp; Act 60: what actually happens to your paycheck</h2>
       <p class="section__lead">You’ve probably heard some version of “move to Puerto Rico and pay 4% on everything.” For a salary, that isn’t how it works — and the difference is worth understanding before it drives a decision. Here’s the real picture, by type of income.</p>
     </div>
 
@@ -525,7 +536,7 @@
 </section>
 
 <!-- ======================================================================
-     FIX #10 — Withholding vs. your real rate
+     FIX #10  -  Withholding vs. your real rate
      ====================================================================== -->
 <section class="section" id="withholding">
   <div class="wrap">
@@ -561,7 +572,7 @@
 </section>
 
 <!-- ======================================================================
-     FIX #11 — Bonuses
+     FIX #11  -  Bonuses
      ====================================================================== -->
 <section class="section section--tint" id="bonuses">
   <div class="wrap">
@@ -627,7 +638,7 @@
     <div class="chartgrid">
       <div class="card">
         <h3 style="font-size:17px;margin-bottom:14px">Top federal marginal rate, 1955–2026</h3>
-        <!-- FIX #3 — explicit legend -->
+        <!-- FIX #3  -  explicit legend -->
         <div class="legend">
           <span class="legend__item"><span class="legend__key legend__key--dash" style="color:#F87171"></span>Top statutory marginal rate</span>
           <span class="legend__item"><span class="legend__key" style="background:#C4B5FD"></span>Your all-in effective rate</span>
@@ -658,7 +669,7 @@
 </section>
 
 <!-- ======================================================================
-     Interactive shelter panel — turn the dials, watch the bill move
+     Interactive shelter panel  -  turn the dials, watch the bill move
      ====================================================================== -->
 <section class="section" id="shelter">
   <div class="wrap">
@@ -772,7 +783,7 @@
 </section>
 
 <!-- ======================================================================
-     Deductions  (FIX #7 — always visible, never collapsed)
+     Deductions  (FIX #7  -  always visible, never collapsed)
      ====================================================================== -->
 <section class="section" id="deductions">
   <div class="wrap">
@@ -786,7 +797,7 @@
 </section>
 
 <!-- ======================================================================
-     FIX #12 — Credits
+     FIX #12  -  Credits
      ====================================================================== -->
 <section class="section section--tint" id="credits">
   <div class="wrap">
@@ -824,7 +835,7 @@
 </section>
 
 <!-- ======================================================================
-     Retirement — how your Social Security is taxed & where to retire
+     Retirement  -  how your Social Security is taxed & where to retire
      ====================================================================== -->
 <section class="section section--tint" id="retirement">
   <div class="wrap">
@@ -921,7 +932,7 @@
         <p style="line-height:1.65">A free, plain-language explainer for W-2 earners who want to understand what they actually pay — and why the number on their paycheck looks so much worse.</p>
         <p style="margin-top:14px">
           <button class="btn btn--ghost btn-share" type="button" data-share>Share this result</button>
-          <button class="btn btn--ghost btn-share" type="button" onclick="window.print()">Print / save PDF</button>
+          <button class="btn btn--ghost btn-share" type="button" data-print>Print / save PDF</button>
         </p>
       </div>
       <div>
@@ -961,21 +972,21 @@
       <p style="margin-top:9px">Calculations assume wage (W-2) income only and the standard deduction, for the <span id="foot-year">2026</span> tax year. They exclude local and municipal income taxes, the Alternative Minimum Tax, the Net Investment Income Tax, capital gains and qualified dividend rates, self-employment tax, itemized deductions, and most credits. Your actual liability will differ. Consult a qualified tax professional before acting on anything here.</p>
       <p style="margin-top:9px">This site uses privacy-preserving analytics and Google Ads measurement. The income and contribution figures you enter stay in your browser — they are never sent to our analytics or advertising tags, which only ever see your state and filing status.</p>
       <p style="margin-top:9px">Federal brackets, the standard deduction, and the Social Security wage base checked <span id="foot-updated">December 2026</span> against <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener">IRS Rev. Proc. 2025-32</a> and the <a href="https://www.ssa.gov/oact/cola/cbb.html" rel="noopener">SSA</a>. State rates last verified July 2026. © <span id="foot-copy">2026</span> whatsmytaxrate.com</p>
-      <p style="margin-top:9px">Who built this: <a href="https://x.com/whatsmytaxrate" rel="noopener">@WhatsMyTaxRate</a>.</p>
+      <p style="margin-top:9px">Who built this: <a href="https://x.com/WhatsMyTaxRate" rel="noopener">@WhatsMyTaxRate</a>.</p>
     </div>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script defer src="data.js?v=4"></script>
-<script defer src="states.js?v=4"></script>
-<script defer src="app.js?v=4"></script>
+<script defer src="data.js?v=6"></script>
+<script defer src="states.js?v=6"></script>
+<script defer src="app.js?v=6"></script>
 
-<!-- Vercel Web Analytics — cookieless, no consent banner needed.
+<!-- Vercel Web Analytics  -  cookieless, no consent banner needed.
      analytics.js redacts income and contribution amounts from the URL before
      any beacon is sent. See that file for why. -->
-<script defer src="analytics.js?v=4"></script>
+<script defer src="analytics.js?v=6"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

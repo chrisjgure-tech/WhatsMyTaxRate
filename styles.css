@@ -21,7 +21,7 @@
   --card:      #FFFFFF;
   --ink:       #1A1523;
   --ink-2:     #4B4458;
-  --ink-3:     #6E6880;
+  --ink-3:     #5C566C;
   --line:      #E4E1EC;
   --line-2:    #D3CFDE;
 
@@ -29,7 +29,7 @@
   --take:      #0F7A57;
   --take-bg:   #E4F5EE;
   --danger:    #C0342B;
-  --warn:      #B45309;
+  --warn:      #9A3F08;
 
   /* Tax-type colors — used consistently across every chart, bar and table */
   --c-federal: #6D3A9E;
@@ -83,6 +83,10 @@ body {
 h1, h2, h3, h4 { margin: 0; line-height: 1.15; letter-spacing: -0.021em; font-weight: 800; }
 p { margin: 0; }
 a { color: var(--brand-600); }
+p a, li a, .source a, .term__src a, .term__link, .section__more a, .callout a, .gapnote a, .footer a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 
 /* FIX #14 — every figure on the page uses lining tabular numerals with tight
    tracking, so digits align in columns and never look letter-spaced. */
@@ -351,7 +355,7 @@ fieldset.field { border: 0; padding: 0; margin: 22px 0 0; }
   letter-spacing: -0.04em; line-height: 1; color: var(--brand-700);
 }
 .pair__val--eff { color: var(--take); }
-.pair__arrow { color: var(--brand-300); }
+.pair__arrow { color: var(--brand-600); }
 .pair__foot { margin-top: 5px; font-size: 12.5px; color: var(--ink-3); font-weight: 600; }
 
 .gapnote {
@@ -516,7 +520,7 @@ table.brk tfoot td { font-weight: 800; border-bottom: 0; border-top: 2px solid v
 .itemize__verdict { font-size: 15.5px; line-height: 1.55; color: #D9CFE8; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.14); }
 .itemize__verdict b { color: #fff; }
 .itemize__badge { display: inline-block; margin-right: 6px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .04em; }
-.itemize__badge--go { background: var(--take); color: #06281B; }
+.itemize__badge--go { background: var(--take); color: #fff; }
 
 .itemize__vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0 16px; }
 .itemize__col { text-align: center; padding: 14px 10px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid transparent; }
@@ -547,7 +551,7 @@ table.brk tfoot td { font-weight: 800; border-bottom: 0; border-top: 2px solid v
 
 .gloss { padding: 40px 0 20px; }
 .gloss__group { margin-bottom: 34px; scroll-margin-top: 120px; }
-.gloss__letter { font-size: 13px; font-weight: 800; letter-spacing: .18em; color: var(--brand-500); border-bottom: 2px solid var(--line-2); padding-bottom: 8px; margin-bottom: 18px; }
+.gloss__letter { font-size: 13px; font-weight: 800; letter-spacing: .18em; color: var(--brand-700); border-bottom: 2px solid var(--line-2); padding-bottom: 8px; margin-bottom: 18px; }
 .term { padding: 20px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 120px; }
 .term:last-child { border-bottom: 0; }
 .term h2, .term h3 { font-size: 20px; letter-spacing: -0.02em; margin-bottom: 8px; }
@@ -582,7 +586,7 @@ table.brk tfoot td { font-weight: 800; border-bottom: 0; border-top: 2px solid v
 .ret__tier { margin-top: 16px; font-size: 14.5px; line-height: 1.6; color: #D9CFE8; }
 .ret__tier b { color: #fff; }
 .ret__badge { display: inline-block; margin-right: 6px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .04em; }
-.ret__badge--go { background: var(--take); color: #06281B; }
+.ret__badge--go { background: var(--take); color: #fff; }
 .ret__torpedo { margin-top: 16px; padding: 13px 15px; border-radius: 12px; background: rgba(240,178,122,.13); border-left: 3px solid #F0B27A; font-size: 13.5px; line-height: 1.55; color: #EEDFce; }
 .ret__torpedo b { color: #fff; }
 
@@ -596,7 +600,7 @@ table.brk tfoot td { font-weight: 800; border-bottom: 0; border-top: 2px solid v
 .retst__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
 .retst__top b { font-size: 14.5px; font-weight: 750; }
 .retst__badge { font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: var(--take-bg); color: var(--take); white-space: nowrap; }
-.retst--tax .retst__badge { background: #F7E3D0; color: #A85A22; }
+.retst--tax .retst__badge { background: #F7E3D0; color: #7A3B10; }
 .retst__note { font-size: 12px; line-height: 1.45; color: var(--ink-3); }
 
 /* --------------------------------------------------------------------------
@@ -855,7 +859,7 @@ table.brk tfoot td { font-weight: 800; border-bottom: 0; border-top: 2px solid v
 .footer__title, .footer h4 { color: #fff; font-size: 14px; font-weight: 800; margin: 0 0 11px; }
 .footer__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 34px; }
 @media (max-width: 760px) { .footer__grid { grid-template-columns: 1fr; gap: 26px; } }
-.footer a { color: #C9BCD9; text-decoration: none; }
+.footer a { color: #C9BCD9; text-decoration: underline; text-underline-offset: 2px; }
 .footer a:hover { text-decoration: underline; }
 .footer ul { list-style: none; padding: 0; margin: 0; }
 .footer li { margin-bottom: 7px; line-height: 1.5; }

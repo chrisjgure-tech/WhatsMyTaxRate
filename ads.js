@@ -44,9 +44,28 @@
     allow_enhanced_conversions: false
   });
 
-  // Load the remote tag last, only on production.
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
-  document.head.appendChild(s);
+  function loadTag() {
+    if (loadTag.done) return;
+    loadTag.done = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(s);
+  }
+
+  // Keep gtag off the first-load path. Real visitors still get the tag after
+  // the first interaction, or a few seconds after load if they never interact.
+  function arm() {
+    var start = function () { loadTag(); };
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
+      window.addEventListener(ev, start, { once: true, passive: true });
+    });
+    var later = function () {
+      var idle = window.requestIdleCallback || function (cb) { setTimeout(cb, 1); };
+      idle(function () { setTimeout(start, 8000); }, { timeout: 4000 });
+    };
+    if (document.readyState === 'complete') later();
+    else window.addEventListener('load', later);
+  }
+  arm();
 })();
