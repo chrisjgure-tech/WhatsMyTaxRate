@@ -862,7 +862,7 @@ table.brk tfoot td { font-weight: 800; border-bottom: 0; border-top: 2px solid v
 .footer__legal { margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); line-height: 1.65; font-size: 13px; }
 .footer__legal strong { color: #E5DAF2; }
 
-/* Directory badges — self-hosted so they load under img-src 'self'. */
+/* Directory badges — self-hosted copies plus allowlisted remote SVGs. */
 .footer__featured { margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); }
 .footer .wrap > .footer__featured:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .footer__featured .footer__title { margin-bottom: 12px; }

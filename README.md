@@ -33,7 +33,7 @@ netlify.toml    Netlify config: redirects, security headers, caching
 vercel.json     Vercel config: the same headers, caching, and www redirect
 robots.txt / sitemap.xml
 
-Stylesheets are referenced with `?v=5` and scripts with `?v=4`. That query is
+Stylesheets are referenced with `?v=6` and scripts with `?v=4`. That query is
 the cache buster: `vercel.json` tells browsers to keep CSS and JS for a year.
 Bump the query in the HTML when those files change. HTML itself revalidates.
 ```
