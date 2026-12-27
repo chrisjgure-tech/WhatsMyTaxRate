@@ -28,7 +28,7 @@
 <meta name="twitter:image" content="https://whatsmytaxrate.com/og-image.jpg">
 <meta name="theme-color" content="#2E1140">
 
-<!-- ?v=6 is the cache buster for CSS and JS. Bump it when those files change.
+<!-- ?v=7 is the cache buster for CSS; JS remains on ?v=6. Bump the query when those files change.
      Favicons stay on ?v=3 until the image files themselves change. -->
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <!-- Google Ads (gtag). ads.js loads the tag only on the production domain and
@@ -40,8 +40,8 @@
 <link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preload" href="styles.css?v=6" as="style">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="preload" href="styles.css?v=7" as="style">
+<link rel="stylesheet" href="styles.css?v=7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -967,8 +967,15 @@
       </div>
     </div>
 
-    <div class="footer__featured">
-      <p class="footer__title">Featured on</p>
+    <div class="footer__legal">
+      <p><strong>For educational purposes only. This is not tax or financial advice.</strong></p>
+      <p style="margin-top:9px">Calculations assume wage (W-2) income only and the standard deduction, for the <span id="foot-year">2026</span> tax year. They exclude local and municipal income taxes, the Alternative Minimum Tax, the Net Investment Income Tax, capital gains and qualified dividend rates, self-employment tax, itemized deductions, and most credits. Your actual liability will differ. Consult a qualified tax professional before acting on anything here.</p>
+      <p style="margin-top:9px">This site uses privacy-preserving analytics and Google Ads measurement. The income and contribution figures you enter stay in your browser — they are never sent to our analytics or advertising tags, which only ever see your state and filing status.</p>
+      <p style="margin-top:9px">Federal brackets, the standard deduction, and the Social Security wage base checked <span id="foot-updated">December 2026</span> against <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener">IRS Rev. Proc. 2025-32</a> and the <a href="https://www.ssa.gov/oact/cola/cbb.html" rel="noopener">SSA</a>. State rates last verified July 2026. © <span id="foot-copy">2026</span> whatsmytaxrate.com</p>
+      <p style="margin-top:9px">Who built this: <a href="https://x.com/WhatsMyTaxRate" rel="noopener">@WhatsMyTaxRate</a>.</p>
+    </div>
+    <details class="featured-on-details">
+      <summary>Featured on</summary>
       <div class="footer__badges">
         <a href="https://twelve.tools" target="_blank" rel="noopener">
           <img src="/badges/twelve-tools.svg" width="200" height="54" alt="Featured on Twelve Tools" loading="lazy" decoding="async">
@@ -1014,14 +1021,7 @@
         </a>
       </div>
       <p class="footer__also">Also listed on <a href="https://stackboo.com" target="_blank" rel="noopener">Stackboo</a> and <a href="https://www.tinylaunch.com" target="_blank" rel="noopener">TinyLaunch</a>.</p>
-    </div>
-    <div class="footer__legal">
-      <p><strong>For educational purposes only. This is not tax or financial advice.</strong></p>
-      <p style="margin-top:9px">Calculations assume wage (W-2) income only and the standard deduction, for the <span id="foot-year">2026</span> tax year. They exclude local and municipal income taxes, the Alternative Minimum Tax, the Net Investment Income Tax, capital gains and qualified dividend rates, self-employment tax, itemized deductions, and most credits. Your actual liability will differ. Consult a qualified tax professional before acting on anything here.</p>
-      <p style="margin-top:9px">This site uses privacy-preserving analytics and Google Ads measurement. The income and contribution figures you enter stay in your browser — they are never sent to our analytics or advertising tags, which only ever see your state and filing status.</p>
-      <p style="margin-top:9px">Federal brackets, the standard deduction, and the Social Security wage base checked <span id="foot-updated">December 2026</span> against <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener">IRS Rev. Proc. 2025-32</a> and the <a href="https://www.ssa.gov/oact/cola/cbb.html" rel="noopener">SSA</a>. State rates last verified July 2026. © <span id="foot-copy">2026</span> whatsmytaxrate.com</p>
-      <p style="margin-top:9px">Who built this: <a href="https://x.com/WhatsMyTaxRate" rel="noopener">@WhatsMyTaxRate</a>.</p>
-    </div>
+    </details>
   </div>
 </footer>
 

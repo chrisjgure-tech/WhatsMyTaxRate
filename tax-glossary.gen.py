@@ -162,8 +162,8 @@ PAGE = '''<!DOCTYPE html>
 <link rel="icon" href="favicon.ico?v=3" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preload" href="styles.css?v=6" as="style">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="preload" href="styles.css?v=7" as="style">
+<link rel="stylesheet" href="styles.css?v=7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -275,8 +275,12 @@ PAGE = '''<!DOCTYPE html>
         </ul>
       </div>
     </div>
-    <div class="footer__featured">
-      <p class="footer__title">Featured on</p>
+    <div class="footer__legal">
+      <p><strong>For educational purposes only. This is not tax or financial advice.</strong></p>
+      <p style="margin-top:9px">Definitions reflect the 2026 tax year. © 2026 whatsmytaxrate.com</p>
+    </div>
+    <details class="featured-on-details">
+      <summary>Featured on</summary>
       <div class="footer__badges">
         <a href="https://twelve.tools" target="_blank" rel="noopener">
           <img src="/badges/twelve-tools.svg" width="200" height="54" alt="Featured on Twelve Tools" loading="lazy" decoding="async">
@@ -322,11 +326,7 @@ PAGE = '''<!DOCTYPE html>
         </a>
       </div>
       <p class="footer__also">Also listed on <a href="https://stackboo.com" target="_blank" rel="noopener">Stackboo</a> and <a href="https://www.tinylaunch.com" target="_blank" rel="noopener">TinyLaunch</a>.</p>
-    </div>
-    <div class="footer__legal">
-      <p><strong>For educational purposes only. This is not tax or financial advice.</strong></p>
-      <p style="margin-top:9px">Definitions reflect the 2026 tax year. © 2026 whatsmytaxrate.com</p>
-    </div>
+    </details>
   </div>
 </footer>
 
