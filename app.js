@@ -1016,6 +1016,26 @@
 
   var CH = { w: 640, h: 320, l: 46, r: 14, t: 14, b: 34 };
 
+  var chartResult = null;
+  var chartsQueued = false;
+
+  function scheduleCharts(r) {
+    chartResult = r;
+    if (chartsQueued) return;
+    chartsQueued = true;
+    var run = function () {
+      chartsQueued = false;
+      if (!chartResult) return;
+      renderHistory(chartResult);
+      renderCurve(chartResult);
+    };
+    if (window.requestAnimationFrame) {
+      requestAnimationFrame(function () { requestAnimationFrame(run); });
+    } else {
+      setTimeout(run, 0);
+    }
+  }
+
   function renderHistory(r) {
     var svg = $('chart-history');
     var g = clearChart(svg);
@@ -1057,7 +1077,10 @@
     g.appendChild(lbl);
   }
 
+  var curveToken = 0;
+
   function renderCurve(r) {
+    var token = ++curveToken;
     var svg = $('chart-curve');
     var g = clearChart(svg);
     var pw = CH.w - CH.l - CH.r, ph = CH.h - CH.t - CH.b;
@@ -1065,60 +1088,78 @@
     // Sample the real engine across the income range.
     var lo = 10000, hi = Math.max(300000, Math.ceil(r.gross * 1.4 / 50000) * 50000);
     var pts = [];
-    for (var i = 0; i <= 60; i++) {
-      var inc = lo + (hi - lo) * (i / 60);
-      pts.push({ x: inc, y: compute(inc, ui.status, ui.state, {}).allInEffective });
+    var i = 0;
+
+    function draw(pts) {
+      if (token !== curveToken) return;
+      g = clearChart(svg);
+
+      /* FIX #2 — the axis maximum is a rounded, sane number derived from the
+         data, capped at a rate an effective rate can plausibly reach. Labels are
+         always whole percentages. */
+      var peak = pts.reduce(function (m, p) { return Math.max(m, p.y); }, 0);
+      peak = Math.max(peak, r.allInEffective);
+
+      /* Pick a round step first, then snap the maximum to a multiple of it, so
+         every gridline label is a whole, tidy percentage — never 8.75%. */
+      var step = (peak + 3) <= 20 ? 5 : 10;
+      var axisMax = clamp(Math.ceil((peak + 3) / step) * step, 15, 50);
+
+      var X = function (v) { return CH.l + (v - lo) / (hi - lo) * pw; };
+      var Y = function (v) { return CH.t + (1 - clamp(v, 0, axisMax) / axisMax) * ph; };
+
+      for (var v = 0; v <= axisMax + 0.001; v += step) {
+        g.appendChild(svgEl('line', { x1: CH.l, x2: CH.w - CH.r, y1: Y(v), y2: Y(v),
+          stroke: 'rgba(255,255,255,.14)', 'stroke-width': 1 }));
+        var t = svgEl('text', { x: CH.l - 9, y: Y(v) + 4, 'text-anchor': 'end',
+          fill: '#9C90AC', 'font-size': 11, 'font-weight': 600 });
+        t.textContent = pct(v, 0);     // never a raw float
+        g.appendChild(t);
+      }
+
+      [lo, lo + (hi - lo) / 3, lo + 2 * (hi - lo) / 3, hi].forEach(function (v) {
+        var t = svgEl('text', { x: X(v), y: CH.h - 10, 'text-anchor': 'middle',
+          fill: '#9C90AC', 'font-size': 11, 'font-weight': 600 });
+        t.textContent = '$' + Math.round(v / 1000) + 'k';
+        g.appendChild(t);
+      });
+
+      var d = pts.map(function (p, idx) { return (idx ? 'L' : 'M') + X(p.x).toFixed(1) + ' ' + Y(p.y).toFixed(1); }).join(' ');
+      g.appendChild(svgEl('path', { d: d + ' L' + X(hi) + ' ' + Y(0) + ' L' + X(lo) + ' ' + Y(0) + ' Z',
+        fill: 'rgba(196,181,253,.14)', stroke: 'none' }));
+      g.appendChild(svgEl('path', { d: d, fill: 'none', stroke: '#C4B5FD',
+        'stroke-width': 2.6, 'stroke-linejoin': 'round' }));
+
+      // "You are here"
+      if (r.gross >= lo && r.gross <= hi) {
+        var cx = X(r.gross), cy = Y(r.allInEffective);
+        g.appendChild(svgEl('line', { x1: cx, x2: cx, y1: cy, y2: CH.t + ph,
+          stroke: '#4ADE80', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }));
+        g.appendChild(svgEl('circle', { cx: cx, cy: cy, r: 6, fill: '#4ADE80',
+          stroke: '#1F0B2E', 'stroke-width': 2.5 }));
+        var anchor = cx > CH.w - 130 ? 'end' : 'start';
+        var t2 = svgEl('text', { x: cx + (anchor === 'end' ? -11 : 11), y: cy - 12,
+          'text-anchor': anchor, fill: '#4ADE80', 'font-size': 12, 'font-weight': 800 });
+        t2.textContent = 'You: ' + pct(r.allInEffective);
+        g.appendChild(t2);
+      }
     }
 
-    /* FIX #2 — the axis maximum is a rounded, sane number derived from the
-       data, capped at a rate an effective rate can plausibly reach. Labels are
-       always whole percentages. */
-    var peak = pts.reduce(function (m, p) { return Math.max(m, p.y); }, 0);
-    peak = Math.max(peak, r.allInEffective);
-
-    /* Pick a round step first, then snap the maximum to a multiple of it, so
-       every gridline label is a whole, tidy percentage — never 8.75%. */
-    var step = (peak + 3) <= 20 ? 5 : 10;
-    var axisMax = clamp(Math.ceil((peak + 3) / step) * step, 15, 50);
-
-    var X = function (v) { return CH.l + (v - lo) / (hi - lo) * pw; };
-    var Y = function (v) { return CH.t + (1 - clamp(v, 0, axisMax) / axisMax) * ph; };
-
-    for (var v = 0; v <= axisMax + 0.001; v += step) {
-      g.appendChild(svgEl('line', { x1: CH.l, x2: CH.w - CH.r, y1: Y(v), y2: Y(v),
-        stroke: 'rgba(255,255,255,.14)', 'stroke-width': 1 }));
-      var t = svgEl('text', { x: CH.l - 9, y: Y(v) + 4, 'text-anchor': 'end',
-        fill: '#9C90AC', 'font-size': 11, 'font-weight': 600 });
-      t.textContent = pct(v, 0);     // never a raw float
-      g.appendChild(t);
+    function sample() {
+      if (token !== curveToken) return;
+      var end = Math.min(i + 12, 60);
+      for (; i <= end; i++) {
+        var inc = lo + (hi - lo) * (i / 60);
+        pts.push({ x: inc, y: compute(inc, ui.status, ui.state, {}).allInEffective });
+      }
+      if (i <= 60) {
+        setTimeout(sample, 0);
+        return;
+      }
+      draw(pts);
     }
 
-    [lo, lo + (hi - lo) / 3, lo + 2 * (hi - lo) / 3, hi].forEach(function (v) {
-      var t = svgEl('text', { x: X(v), y: CH.h - 10, 'text-anchor': 'middle',
-        fill: '#9C90AC', 'font-size': 11, 'font-weight': 600 });
-      t.textContent = '$' + Math.round(v / 1000) + 'k';
-      g.appendChild(t);
-    });
-
-    var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + X(p.x).toFixed(1) + ' ' + Y(p.y).toFixed(1); }).join(' ');
-    g.appendChild(svgEl('path', { d: d + ' L' + X(hi) + ' ' + Y(0) + ' L' + X(lo) + ' ' + Y(0) + ' Z',
-      fill: 'rgba(196,181,253,.14)', stroke: 'none' }));
-    g.appendChild(svgEl('path', { d: d, fill: 'none', stroke: '#C4B5FD',
-      'stroke-width': 2.6, 'stroke-linejoin': 'round' }));
-
-    // "You are here"
-    if (r.gross >= lo && r.gross <= hi) {
-      var cx = X(r.gross), cy = Y(r.allInEffective);
-      g.appendChild(svgEl('line', { x1: cx, x2: cx, y1: cy, y2: CH.t + ph,
-        stroke: '#4ADE80', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }));
-      g.appendChild(svgEl('circle', { cx: cx, cy: cy, r: 6, fill: '#4ADE80',
-        stroke: '#1F0B2E', 'stroke-width': 2.5 }));
-      var anchor = cx > CH.w - 130 ? 'end' : 'start';
-      var t2 = svgEl('text', { x: cx + (anchor === 'end' ? -11 : 11), y: cy - 12,
-        'text-anchor': anchor, fill: '#4ADE80', 'font-size': 12, 'font-weight': 800 });
-      t2.textContent = 'You: ' + pct(r.allInEffective);
-      g.appendChild(t2);
-    }
+    sample();
   }
 
   /* ----------------------------------------------------------------- share */
@@ -1161,8 +1202,7 @@
     renderItemize(r);
     renderRetirement();
     renderLevers(r);
-    renderHistory(r);
-    renderCurve(r);
+    scheduleCharts(r);
 
     // Local-tax disclosure + provisional-data caution (FIX #17)
     var stMeta = S[ui.state] || { name: '—', notes: '' };
@@ -1343,6 +1383,9 @@
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-share]'), function (b) {
       b.addEventListener('click', share);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-print]'), function (b) {
+      b.addEventListener('click', function () { window.print(); });
     });
 
     // Sticky mini bar appears once the calculator result scrolls out of view
